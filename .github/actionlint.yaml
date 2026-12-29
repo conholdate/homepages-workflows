@@ -1,0 +1,4 @@
+# Labels of our self-hosted runners, so actionlint accepts them (D-139).
+self-hosted-runner:
+  labels:
+    - homepages-deploy
