@@ -11,7 +11,9 @@ from resolve_manifest_hugo import resolve_manifest_hugo
 
 
 _SAFE_VALUE = re.compile(r"[^\r\n]*")
-_CREDENTIAL_SETS = {"sl", "standard", "homepages", "ceph_qa", "ceph_production"}
+_CREDENTIAL_SETS = {
+    "sl", "standard", "homepages", "ceph_qa", "ceph_production", "ceph_org_net_qa", "ceph_org_net_production",
+}
 _CACHE_SELECTORS = {
     "none": set(),
     "cloudfront": {"variable", "alias"},
