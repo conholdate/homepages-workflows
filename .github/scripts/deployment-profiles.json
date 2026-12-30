@@ -91,24 +91,24 @@
     },
     "aspose.net": {
       "qa": {
-        "credential_set": "ceph_qa",
+        "credential_set": "ceph_org_net_qa",
         "targets": ["staging_ceph"],
         "cache": {"kind": "bunny", "url": "https://qa.aspose.net/*"}
       },
       "production": {
-        "credential_set": "ceph_production",
+        "credential_set": "ceph_org_net_production",
         "targets": ["production_ceph"],
         "cache": {"kind": "bunny", "url": "https://www.aspose.net/*"}
       }
     },
     "aspose.org": {
       "qa": {
-        "credential_set": "ceph_qa",
+        "credential_set": "ceph_org_net_qa",
         "targets": ["staging_ceph"],
         "cache": {"kind": "bunny", "url": "https://qa.aspose.org/*"}
       },
       "production": {
-        "credential_set": "ceph_production",
+        "credential_set": "ceph_org_net_production",
         "targets": ["production_ceph"],
         "cache": {"kind": "bunny", "url": "https://www.aspose.org/*"}
       }

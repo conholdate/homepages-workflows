@@ -32,6 +32,14 @@ Ceph deploy credentials:
 - `CEPH_PRODUCTION_ACCESS_KEY_ID`
 - `CEPH_PRODUCTION_SECRET_ACCESS_KEY`
 
+Ceph deploy credentials for aspose.org and aspose.net only (their buckets belong to another
+storage account):
+
+- `CEPH_ORG_NET_QA_ACCESS_KEY_ID`
+- `CEPH_ORG_NET_QA_SECRET_ACCESS_KEY`
+- `CEPH_ORG_NET_PRODUCTION_ACCESS_KEY_ID`
+- `CEPH_ORG_NET_PRODUCTION_SECRET_ACCESS_KEY`
+
 CDN purge:
 
 - `BUNNY_API_KEY`

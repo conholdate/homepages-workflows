@@ -370,13 +370,25 @@ class DeploymentIdentityTests(unittest.TestCase):
                         ["staging_ceph" if environment == "qa" else "production_ceph"],
                         profile["targets"],
                     )
-                    self.assertEqual(
-                        "ceph_qa" if environment == "qa" else "ceph_production",
-                        profile["credential_set"],
-                    )
+                    # The aspose.org and aspose.net buckets belong to another storage account.
+                    account = "ceph_org_net" if name in {"aspose.org", "aspose.net"} else "ceph"
+                    self.assertEqual(f"{account}_{environment}", profile["credential_set"])
                     # A bucket shared with another owner's pages purges only its home pages (D-136).
                     url = f"https://{host}/" if profile.get("scope") == "home-pages" else f"https://{host}/*"
                     self.assertEqual({"kind": "bunny", "url": url}, profile["cache"])
+
+    def test_every_credential_set_in_use_has_its_own_key_pair_in_the_deploy_step(self) -> None:
+        profiles = json.loads((ROOT / ".github/scripts/deployment-profiles.json").read_text(encoding="utf-8"))
+        workflow = (ROOT / ".github/workflows/deploy-homepage.yml").read_text(encoding="utf-8")
+        used = {profile["credential_set"] for site in profiles["sites"].values() for profile in site.values()}
+        for name in sorted(value for value in used if value.startswith("ceph_")):
+            with self.subTest(credential_set=name):
+                branch = workflow.split(f"            {name})\n", 1)[1].split(";;", 1)[0]
+                for setting, suffix in (("AWS_ACCESS_KEY_ID", "ACCESS_KEY_ID"), ("AWS_SECRET_ACCESS_KEY", "SECRET_ACCESS_KEY")):
+                    secret = f"{name.upper()}_{suffix}"
+                    self.assertIn(f'export {setting}="${secret}"', branch)
+                    self.assertIn(f"          {secret}: ${{{{ secrets.{secret} }}}}\n", workflow)
+                self.assertIn("AWS_REQUEST_CHECKSUM_CALCULATION", branch)
 
     def test_deployment_profile_resolves_manifest_config_and_profile_targets(self) -> None:
         manifest = """sites:
