@@ -66,7 +66,9 @@ concurrency:
 jobs:
   build-deploy:
     name: ${{ inputs.site }} / ${{ inputs.environment }}
-    runs-on: ubuntu-latest
+    # Ceph rejects signed requests from outside the company network (D-139,
+    # Redmine #437522), so this job runs on the deploy VM's runners.
+    runs-on: [self-hosted, homepages-deploy]
     environment: ${{ inputs.environment }}
     defaults:
       run:
